@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konuşma Atölyesi</title>
+<style>
+:root{--navy:#170d2b;--teal:#c49aff;--gold:#f5c66a;--light:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:#eee8f7;font-family:Inter,system-ui,Arial,sans-serif;color:var(--light)}
+#app{max-width:980px;min-height:100vh;margin:auto;background:var(--navy);overflow:hidden}
+header{padding:20px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
+.brand{font-weight:900;letter-spacing:1.5px;color:var(--gold);font-size:17px}.brand span{color:var(--teal)}
+.tag{font-size:11px;color:#c4b5d8;letter-spacing:2px}
+.screen{display:none;padding:38px 24px 44px;text-align:center;max-width:900px;margin:auto}.screen.active{display:block}
+.eyebrow{color:var(--teal);font-size:11px;letter-spacing:3px;font-weight:800}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:17px 0;color:white}h1 em{font-style:normal;color:var(--gold)}
+p{color:#b5c4d3;line-height:1.65}
+.mic{width:112px;height:112px;margin:25px auto 20px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7042a0,#281442 68%);border:1px solid #e9bd60;box-shadow:0 0 45px #a855f728;font-size:49px}
+button{font:inherit;cursor:pointer;border:0}
+.gold{background:linear-gradient(135deg,#f8d783,#d99b36);color:#142033;font-weight:900;padding:15px 34px;border-radius:999px;letter-spacing:1px;box-shadow:0 8px 25px #dca33b30}
+.subbtn{background:#382052;color:#e5edf5;border:1px solid #ffffff20;padding:11px 18px;border-radius:12px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px;margin:28px 0}
+.mode{padding:19px 16px;text-align:left;background:linear-gradient(145deg,#382052,#241438);border:1px solid #ffffff18;border-radius:16px;color:white;transition:.2s}
+.mode:hover{border-color:#e9bd60;transform:translateY(-3px)}
+.mode strong{display:block;margin:9px 0 5px;font-size:16px}.mode small{color:#aebdca;line-height:1.5;display:block}.emoji{font-size:25px}
+.machine{margin:27px auto 20px;max-width:690px;padding:12px;border:3px solid #d9a747;border-radius:22px;background:linear-gradient(145deg,#472765,#1d1033);box-shadow:0 0 0 5px #9a6b2b30,0 20px 55px #0007}
+.marquee{height:13px;border-radius:10px;background:repeating-linear-gradient(90deg,#f6d47d 0 8px,#9b6728 8px 20px);margin-bottom:12px;opacity:.85}
+.window{height:150px;overflow:hidden;position:relative;border-radius:12px;background:linear-gradient(90deg,#160c27,#382052 50%,#160c27);border:2px solid #b88a3c}
+.window:before,.window:after{content:"";position:absolute;left:0;right:0;height:32px;z-index:2;pointer-events:none}
+.window:before{top:0;background:linear-gradient(#160c27,transparent)}.window:after{bottom:0;background:linear-gradient(transparent,#160c27)}
+.strip{position:absolute;top:0;left:0;right:0;will-change:transform}
+.topiccell{height:150px;display:flex;align-items:center;justify-content:center;padding:15px 35px;text-align:center;font-size:clamp(17px,2.8vw,23px);font-weight:750;line-height:1.35;color:white}
+.window.spinning .strip{filter:blur(8px);opacity:.7}.window.spinning .topiccell{color:#eadcff}
+.machinefoot{display:flex;justify-content:space-between;align-items:center;padding:13px 5px 2px;color:#c7b6dc;font-size:11px;letter-spacing:2px}.machinefoot b{color:var(--gold)}
+.hint{font-size:12px;color:#b6a2ce}.result{max-width:690px;margin:17px auto;padding:18px;border:1px solid #bd8cff66;background:#2a1740;border-radius:14px}
+.result strong{color:#f5d17a;font-size:20px;line-height:1.45}
+.duration{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0}
+.duration button{background:#382052;border:1px solid #ffffff25;color:white;padding:10px 17px;border-radius:10px}
+.duration button.selected{background:#f0c46c;color:#142033;font-weight:900}
+.clock{font-size:52px;font-weight:850;color:#f5cf7a;margin:12px}
+.footer{padding:16px;text-align:center;color:#a18ab9;font-size:11px;border-top:1px solid #ffffff13}
+button:disabled{opacity:.5;cursor:default}
+@media(max-width:500px){.screen{padding:30px 15px}header{padding:16px}.window,.topiccell{height:145px}.topiccell{padding:12px 20px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand">KONUŞMA <span>ATÖLYESİ</span></div><div class="tag">SÖZ SENİN · SAHNE SENİN</div></header>
+<section class="screen active" id="home">
+<div class="eyebrow">KENDİNİ İFADE ETMENİN YENİ YOLU</div><div class="mic">🎙️</div>
+<h1>Söz Senin,<br><em>Sahne Senin!</em></h1>
+<p>Fikrini geliştir, düşüncelerini özgürce anlat,<br>konuşma becerilerini keşfet.</p>
+<div class="eyebrow" style="margin:18px 0 8px;color:#d8b4fe">HER MODDA 300 FARKLI KONU</div>
+<button class="gold" id="start">BAŞLA →</button><p class="hint" style="margin-top:22px">Her modda 300 konu · Her turda yeni bir deneyim.</p>
+</section>
+<section class="screen" id="modes">
+<div class="eyebrow">İLK ADIMINI SEÇ</div><h1>Bugün nasıl<br><em>konuşmak istersin?</em></h1><p>Her mod farklı bir konuşma deneyimi sunar.</p>
+<div class="modes">
+<button class="mode" data-mode="debate"><span class="emoji">⚖️</span><strong>Münazara</strong><small>Bir fikri savun, karşı görüşleri değerlendir.</small></button>
+<button class="mode" data-mode="workshop"><span class="emoji">🧠</span><strong>Çalıştay</strong><small>Bir soruna çözüm üret, fikirlerini geliştir.</small></button>
+<button class="mode" data-mode="free"><span class="emoji">🎤</span><strong>Serbest Konuşma</strong><small>Bir konu seç ve düşüncelerini özgürce anlat.</small></button>
+<button class="mode" data-mode="presentation"><span class="emoji">📊</span><strong>Sunum</strong><small>Bilgiyi düzenli, etkili ve anlaşılır aktar.</small></button>
+<button class="mode" data-mode="daily"><span class="emoji">☕</span><strong>Günlük Sohbet</strong><small>Gündelik yaşamdan konularla pratik yap.</small></button>
+<button class="mode" data-mode="fun"><span class="emoji">🎲</span><strong>Eğlence</strong><small>Absürt sorular, hayal gücü ve bol kahkaha!</small></button>
+</div><button class="subbtn" id="homeback">← Ana sayfa</button>
+</section>
+<section class="screen" id="machine">
+<div class="eyebrow">KONU SEÇİM MAKİNESİ</div><h1>Şansını dene,<br><em>konunu keşfet!</em></h1><p id="mode-label"></p>
+<div class="machine"><div class="marquee"></div><div class="window" id="window"><div class="strip" id="strip"></div></div><div class="machinefoot"><span>✦ KONU MAKİNESİ ✦</span><b>● ● ●</b></div></div>
+<p class="hint" id="hint">Makine dönerken konular okunamaz. Bakalım karşına ne çıkacak?</p>
+<button class="gold" id="spin">🎰 KONU SEÇ</button>
+<div id="result" class="result" hidden><div class="eyebrow">BUGÜNÜN KONUSU</div><strong id="topic"></strong>
+<div class="duration"><button data-min="1">1 dk</button><button data-min="2" class="selected">2 dk</button><button data-min="3">3 dk</button><button data-min="5">5 dk</button></div>
+<button class="gold" id="speak">KONUŞMAYA BAŞLA →</button></div>
+<p><button class="subbtn" id="modeback">← Modları değiştir</button></p>
+</section>
+<section class="screen" id="timer">
+<div class="eyebrow">SAHNE SENİN</div><h1>Şimdi <em>konuşma</em> zamanı!</h1><p id="timer-topic"></p>
+<div class="clock" id="clock">02:00</div><p id="timer-status">Hazırsan başlayabilirsin.</p>
+<button class="gold" id="go">BAŞLAT</button> <button class="subbtn" id="reset">Sıfırla</button>
+<p><button class="subbtn" id="again">Yeni konu seç</button></p>
+</section>
+<div class="footer">KONUŞMA ATÖLYESİ · DÜŞÜN · ANLAT · GELİŞ</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const topics={
+debate:["Sosyal medya insanları birbirine yaklaştırıyor mu, uzaklaştırıyor mu?","Okullarda üniforma zorunlu olmalı mı?","Yapay zekâ insan yaratıcılığının yerini alabilir mi?","Başarıda yetenek mi, disiplin mi daha önemlidir?","Kitap okumak mı, belgesel izlemek mi daha öğreticidir?","Üniversite eğitimi herkes için gerekli midir?","Teknoloji hayatımızı kolaylaştırırken bizi tembelleştiriyor mu?","Hayvanat bahçeleri koruma merkezi mi, özgürlüğün kısıtlanması mı?","Çocuklara erken yaşta sorumluluk verilmeli mi?","Bireysel özgürlükler toplum yararı için sınırlandırılabilir mi?","Uzaktan çalışma ofis hayatından daha verimli midir?","Rekabet mi, iş birliği mi insanı daha çok geliştirir?","Reklamlar ihtiyaçlarımızı mı karşılıyor, ihtiyaç mı yaratıyor?","Sanat toplumun sorunlarına çözüm üretmeli midir?","Sınavlar gerçek başarıyı ölçebilir mi?"],
+workshop:["Mahallemizdeki yaşam kalitesini artırmak için neler yapabiliriz?","Gençlerin kitap okumaya ilgisini artıracak bir proje tasarlayın.","Okullarda çevre bilincini geliştirmek için nasıl bir etkinlik düzenlenebilir?","Şehirlerde trafik sorununa yaratıcı çözümler üretin.","Yaşlıların sosyal hayata katılımını nasıl kolaylaştırabiliriz?","Bir okulun daha demokratik olması için hangi adımlar atılabilir?","Gıda israfını azaltmak için uygulanabilir bir kampanya planlayın.","Kütüphaneleri gençler için daha çekici hâle nasıl getirebiliriz?","Afetlere hazırlıklı bir mahalle nasıl oluşturulur?","Çocukların ekran süresini dengeli hâle getirmek için neler yapılabilir?","Turizmi geliştirirken doğal ve tarihî miras nasıl korunabilir?","Toplu taşımayı daha cazip kılmak için fikirler geliştirin.","Okulda akran dayanışmasını artıracak bir uygulama önerin.","Bir kentte bisiklet kullanımını yaygınlaştırmanın yollarını tartışın."],
+free:["Hayatınızda size ilham veren bir insanı ve onun etkisini anlatın.","Bir günlüğüne istediğiniz bir mesleği yapabilseydiniz hangisini seçerdiniz?","Sizi en çok değiştiren deneyim neydi?","Yaşadığınız şehri bir yabancıya nasıl tanıtırdınız?","Sizin için iyi bir yaşamın üç temel şartı nedir?","Geçmişteki kendinize bir tavsiye verebilseydiniz ne söylerdiniz?","Hayalinizdeki toplumu ve yaşam biçimini anlatın.","Öğrendiğiniz en değerli hayat dersini paylaşın.","Bir alışkanlığı değiştirme fırsatınız olsa hangisini seçerdiniz?","Sizi mutlu eden küçük şeylerden söz edin.","Gelecekte nasıl hatırlanmak istersiniz?","Bir kitabın veya filmin sizde bıraktığı etkiyi anlatın.","Sizce merak duygusu neden önemlidir?","Kendinizi üç kelimeyle anlatsanız hangi kelimeleri seçerdiniz?"],
+presentation:["Etkili iletişim kurmanın temel ilkeleri nelerdir?","İklim değişikliğinin günlük yaşama etkilerini açıklayın.","Bir tarihî kişiliğin dünyaya katkılarını tanıtın.","Dijital okuryazarlık neden günümüzde temel bir beceridir?","Sağlıklı bir yaşam için uyku ve hareketin önemini anlatın.","Bir ülkenin kültürünü tanıtan kısa bir sunum yapın.","Girişimcilik ve yenilikçilik arasındaki ilişkiyi açıklayın.","Zaman yönetimi için uygulanabilecek yöntemleri tanıtın.","Bir bilimsel keşfin insanlık tarihini nasıl değiştirdiğini anlatın.","Sürdürülebilir şehirlerin özelliklerini açıklayın.","Edebiyatın insanın düşünce dünyasına katkılarını anlatın.","Bir müzenin veya tarihî yapının önemini tanıtın.","Eleştirel düşünme becerisi nasıl geliştirilir?","Gönüllülük çalışmalarının topluma katkılarını açıklayın."],
+daily:["İdeal bir hafta sonu sizin için nasıl geçer?","Son zamanlarda öğrendiğiniz ilginç bir bilgiyi paylaşın.","Bir arkadaşınıza kitap veya film önerisinde bulunun.","Misafir ağırlamanın sizin için en güzel yanı nedir?","Çocukluğunuzdan unutamadığınız bir anıyı anlatın.","Yeni bir şehre taşınsanız ilk ne yapardınız?","Bir gününüzü daha verimli geçirmek için neleri değiştirirdiniz?","En sevdiğiniz mevsimi ve nedenlerini anlatın.","İyi bir arkadaşın hangi özelliklere sahip olması gerekir?","Seyahat ederken plan yapmak mı, spontane davranmak mı?","Sizi motive eden şeyler nelerdir?","Bir restorana gittiğinizde nasıl bir deneyim beklersiniz?","Teknolojisiz bir gün geçirseydiniz neler yapardınız?","Sizin için unutulmaz bir tatil nasıl olurdu?"],
+fun:["Bir sabah uyandınız ve hayvanlar konuşmaya başladı. İlk kiminle sohbet ederdiniz?","Dünyaya yeni bir renk ekleyebilseydiniz ona ne isim verirdiniz?","Bir günlüğüne görünmez olsanız neler yapardınız?","Buzdolabındaki yiyecekler gece kendi aralarında konuşsa sizce ne derlerdi?","Uzaylılara dünyayı üç nesneyle tanıtmanız gerekse ne seçerdiniz?","Bir icadınız yüzünden bütün dünya sizi tanısaydı bu icat ne olurdu?","Hayatınız bir yarışma programı olsaydı adı ne olurdu?","Bir hafta boyunca sadece şarkı söyleyerek konuşmak zorunda kalsaydınız ne olurdu?","Kediler ülkeyi yönetse ilk çıkaracakları yasa ne olurdu?","Bir zaman makineniz var ama yalnızca pazartesileri çalışıyor. Ne yapardınız?","Bir süper gücünüz var ama çok gereksiz bir alanda. Bu güç ne olurdu?","Bir gezegene kendi kurallarınızı koyarak yerleşseniz ilk kuralınız ne olurdu?","Ayakkabılarınız gün sonunda konuşabilseydi sizi nasıl eleştirirdi?","Bir gün boyunca herkes sizin düşüncelerinizi duysa ne yapardınız?","Bir yemek icat edip adını kendiniz koyacak olsanız ne yapardınız?"]
+};
+const names={debate:"Münazara",workshop:"Çalıştay",free:"Serbest Konuşma",presentation:"Sunum",daily:"Günlük Sohbet",fun:"Eğlence"};
+let mode="debate",chosen="",minutes=2,remaining=120,interval=null,running=false,busy=false;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active")}
+$("start").onclick=()=>show("modes");$("homeback").onclick=()=>show("home");$("modeback").onclick=()=>show("modes");
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$("mode-label").textContent=names[mode]+" modu · Konun birazdan geliyor";$("result").hidden=true;show("machine");buildStrip()});
+const H=150;
+function buildStrip(){const arr=topics[mode];$("strip").innerHTML=Array.from({length:9},()=>arr.map(t=>'<div class="topiccell">'+t+'</div>').join("")).join("");$("strip").style.transform="translateY(0px)";$("window").classList.remove("spinning")}
+function spin(){if(busy)return;busy=true;$("result").hidden=true;$("spin").disabled=true;$("spin").textContent="MAKİNE DÖNÜYOR...";$("hint").textContent="Hızlanıyor... Konular artık seçilemiyor!";
+const arr=topics[mode],idx=Math.floor(Math.random()*arr.length),laps=5+Math.floor(Math.random()*2),target=(laps*arr.length+idx)*H,strip=$("strip"),win=$("window");win.classList.add("spinning");
+let start=null;const duration=5600;function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function frame(now){if(!start)start=now;let t=Math.min(1,(now-start)/duration);strip.style.transform="translateY("+(-target*ease(t))+"px)";if(t<1)requestAnimationFrame(frame);else{strip.style.transform="translateY("+(-target)+"px)";win.classList.remove("spinning");chosen=arr[idx];$("topic").textContent=chosen;$("result").hidden=false;$("spin").disabled=false;$("spin").textContent="🎰 YENİ KONU SEÇ";$("hint").textContent="Makine durdu! İşte konuşma konun.";busy=false}}
+requestAnimationFrame(frame)}
+$("spin").onclick=spin;
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{minutes=Number(b.dataset.min);document.querySelectorAll("[data-min]").forEach(x=>x.classList.toggle("selected",x===b))});
+function fmt(n){return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")}
+function reset(){clearInterval(interval);interval=null;running=false;remaining=minutes*60;$("clock").textContent=fmt(remaining);$("go").textContent="BAŞLAT";$("timer-status").textContent="Hazırsan başlayabilirsin."}
+$("speak").onclick=()=>{reset();$("timer-topic").textContent=chosen;show("timer")};
+$("go").onclick=()=>{if(running){clearInterval(interval);running=false;$("go").textContent="DEVAM ET";$("timer-status").textContent="Mola verdin.";return}if(remaining<=0)return;running=true;$("go").textContent="DURAKLAT";$("timer-status").textContent="Konuşmaya devam et!";interval=setInterval(()=>{remaining--;$("clock").textContent=fmt(remaining);if(remaining<=0){clearInterval(interval);running=false;$("go").textContent="SÜRE BİTTİ";$("go").disabled=true;$("timer-status").textContent="Tebrikler! Konuşma turunu tamamladın."}},1000)};
+$("reset").onclick=()=>{$("go").disabled=false;reset()};
+$("again").onclick=()=>{clearInterval(interval);$("go").disabled=false;show("machine");$("result").hidden=true;buildStrip()};
+buildStrip();
+})();
+</script>
+</body>
+</html>
